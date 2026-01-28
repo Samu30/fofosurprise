@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .page-header {
+            font-size: 56px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease-in;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .counter {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 14px;
+            color: #999;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        .message {
+            font-size: 24px;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            text-align: center;
+            direction: rtl;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        .click-area {
+            cursor: pointer;
+            padding: 40px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            transition: all 0.3s ease;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .click-area:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+        }
+
+        .click-text {
+            font-size: 32px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .btn {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: none;
+            font-size: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .final-message {
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 4s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .response-message {
+            font-size: 36px;
+            color: #667eea;
+            margin-top: 30px;
+            font-weight: bold;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #667eea;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .page-header,
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" autoplay loop>
+        <source src="wolven_storm.mp3" type="audio/mpeg">
+    </audio>
+    <div class="audio-control">🎵 Wolven Storm - The Witcher</div>
+
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="page-header">Fofo my beloved,</div>
+    
+    <div class="container">
+        <div class="counter" id="counter">0 / 66</div>
+        
+        <div id="clickPhase">
+            <h1>💜</h1>
+            <div class="click-area" id="clickArea">
+                <div class="click-text">I missed you</div>
+            </div>
+        </div>
+
+        <div id="finalPhase" class="hidden final-message">
+            <h1>❤️</h1>
+            <div class="message" id="heartfeltMessage">
+               حبيبتي فوفو،
+
+اشتقتُ لكِ كثيرًا، واشتقتُ لكلِّ شيءٍ معكِ ويخصّكِ.
+اليوم يوافق اليومَ الرابعَ عشرَ من فترةِ نقاهتكِ.
+
+أريد أن أتحدّث معكِ، وألعب معكِ، وأحتسي قهوتي معكِ، وأضحك، وأغضب، وأغار، وأنام؛ واشتقتُ أن تفعلي هذه الأشياء من أجلي كذلك.
+
+لا أعلم، في الحقيقة، كيف خطرت لي فكرةُ أن أصنع هذا الموقع من أجلكِ، لكن الآن، ومع التفكير في الموضوع، تذكّرتُ أنّ لديّ استعدادًا لأن أفعل المستحيل من أجلكِ يا فوفو.
+
+أتمنّى أن تُعجبكِ هذه المفاجأة.
+طال البُعدُ يا فوفو، فهل نعود؟
+            </div>
+            
+            <div class="buttons">
+                <button class="btn btn-yes" id="btnYes">✓</button>
+                <button class="btn btn-no" id="btnNo">✗</button>
+            </div>
+
+            <div id="responseMessage" class="response-message hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        const maxClicks = 66;
+        const clickArea = document.getElementById('clickArea');
+        const clickText = document.querySelector('.click-text');
+        const counter = document.getElementById('counter');
+        const clickPhase = document.getElementById('clickPhase');
+        const finalPhase = document.getElementById('finalPhase');
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const responseMessage = document.getElementById('responseMessage');
+        const bgMusic = document.getElementById('bgMusic');
+
+        // Handle autoplay with user interaction (browsers require this)
+        document.body.addEventListener('click', function initAudio() {
+            bgMusic.play().catch(e => console.log('Audio autoplay prevented:', e));
+            document.body.removeEventListener('click', initAudio);
+        }, { once: true });
+
+        // 66 "I missed you when..." moments
+        const missedYouMoments = [
+            "I missed you when I woke up this morning and every morning",
+            "I missed you when I made my coffee without you",
+            "I missed you when that song we love came on",
+            "I missed you when I laughed at something and wanted to tell you",
+            "I missed you when I saw a game we played together",
+            "I missed you when the sunset was beautiful",
+            "I missed you when I cooked dinner alone",
+            "I missed you when my family asked about you",
+            "I missed you when my friends asked about you",
+            "I missed you when I heard your laugh in my memory",
+            "I missed you when I saw something funny and you weren't there",
+            "I missed you when I needed advice",
+            "I missed you when I wanted to share good news",
+            "I missed you when the weather was like the weather you like ",
+            "I missed you when I needed to talk and no one was there",
+            "I missed you when I scrolled through old photos",
+            "I missed you when I saw popeyes",
+            "I missed you when I felt cold",
+            "I missed you when I had a bad day",
+            "I missed you when I had a great day",
+            "I missed you when I saw your favorite flower",
+            "I missed you when I drove past your street",
+            "I missed you when the stars were out",
+            "I missed you when I slept alone",
+            "I missed you when I made a decision and wanted your input",
+            "I missed you when I was grocery shopping",
+            "I missed you when I scrolled past a reel and I couldn't share it",
+            "I missed you when I read something interesting",
+            "I missed you when I heard our song on the radio",
+            "I missed you when I was falling asleep",
+            "I missed you when my phone buzzed and it wasn't you",
+            "I missed you when I saw a funny meme",
+            "I missed you when I needed a hug",
+            "I missed you when the rain started falling",
+            "I missed you when my coffee filters arrived ",
+            "I missed you when I saw mocha",
+            "I missed you when I ate breakfast",
+            "I missed you when I heard the Balancers music",
+            "I missed you when I was at my lowest",
+            "I missed you when I was at my highest",
+            "I missed you when the coffee tasted just right",
+            "I missed you when I heard someone say your name",
+            "I missed you when I saw anything related to the weeknd",
+            "I missed you when I saw a purple thing",
+            "I missed you when I fixed something around the house",
+            "I missed you when I cleaned my keyboard",
+            "I missed you when I saw jjk",
+            "I missed you when I was doing nothing at all",
+            "I missed you when I wanted to tell you I love you",
+            "I missed you when I saw a beautiful view",
+            "I missed you when I saw the rain, even though I hate it",
+            "I missed you when I needed your opinion on something",
+            "I missed you when I was shopping and saw something you'd like",
+            "I missed you when I listened to music",
+            "I missed you when I thought about our inside jokes",
+            "I missed you when I saw we were here",
+            "I missed you when I saw nightreign",
+            "I missed you when I celebrated something small",
+            "I missed you when I was sad and needed comfort",
+            "I missed you when I played my piano",
+            "I missed you when I remembered how you make me feel",
+            "I missed you when I realized how much better everything is with you",
+            "I missed you when I dreamt of you",
+            "I missed you when I called kurdi abo alkok",
+            "I missed you every single moment",
+            "I missed you more than words can say"
+        ];
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '💜';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 4 + 's';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 7000);
+        }
+
+        setInterval(createHeart, 800);
+
+        clickArea.addEventListener('click', () => {
+            if (clickCount < maxClicks) {
+                clickText.textContent = missedYouMoments[clickCount];
+                clickCount++;
+                counter.textContent = `${clickCount} / ${maxClicks}`;
+                
+                // Create a heart on click
+                createHeart();
+                
+                if (clickCount >= maxClicks) {
+                    setTimeout(() => {
+                        clickPhase.classList.add('hidden');
+                        finalPhase.classList.remove('hidden');
+                        counter.classList.add('hidden');
+                    }, 1500);
+                }
+            }
+        });
+
+        btnYes.addEventListener('click', () => {
+            responseMessage.textContent = '💕 I knew it! 💕';
+            responseMessage.classList.remove('hidden');
+            btnYes.style.display = 'none';
+            btnNo.style.display = 'none';
+            
+            // Celebration hearts
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        });
+
+        btnNo.addEventListener('click', () => {
+            // The X button moves away when clicked
+            btnNo.style.position = 'relative';
+            const randomX = (Math.random() - 0.5) * 200;
+            const randomY = (Math.random() - 0.5) * 200;
+            btnNo.style.transform = `translate(${randomX}px, ${randomY}px) scale(0.8)`;
+            
+            setTimeout(() => {
+                btnNo.style.transform = 'translate(0, 0) scale(1)';
+            }, 500);
+        });
+    </script>
+</body>
+</html>
